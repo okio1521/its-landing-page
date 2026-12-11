@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/session";
 import { query } from "@/lib/db";
 import { addTask, setStatus, deleteTask, logout } from "@/app/actions";
+import TaskStatusForm from "@/components/TaskStatusForm";
 
 export const metadata = { title: "Dashboard – TaskVault" };
 
@@ -37,15 +38,7 @@ export default async function Dashboard() {
                 <strong>{t.title}</strong>
                 {t.description && <p>{t.description}</p>}
               </div>
-              <form action={setStatus}>
-                <input type="hidden" name="id" value={t.id} />
-                <select name="status" defaultValue={t.status} aria-label="Status">
-                  <option value="pending">Pending</option>
-                  <option value="in_progress">In progress</option>
-                  <option value="done">Done</option>
-                </select>
-                <button className="ghost">Save</button>
-              </form>
+              <TaskStatusForm id={t.id} initialStatus={t.status} action={setStatus} />
               <form action={deleteTask}>
                 <input type="hidden" name="id" value={t.id} />
                 <button className="ghost danger">Delete</button>

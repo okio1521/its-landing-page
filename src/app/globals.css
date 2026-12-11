@@ -19,4 +19,5 @@ button.danger { color:var(--danger); border-color:var(--danger); }
 .tasks { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
 .tasks li { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:grid; gap:10px; }
 .tasks p { margin:4px 0 0; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
-.tasks form { display:flex; gap:8px; }
+.tasks form { display:flex; gap:8px; align-items:center; }
+.saved-msg { color:var(--accent); font-size:.9rem; font-weight:600; }

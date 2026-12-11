@@ -58,13 +58,16 @@ export async function addTask(fd) {
   revalidatePath("/dashboard");
 }
 
-export async function setStatus(fd) {
+export async function setStatus(_prev, fd) {
   const user = await requireUser();
   const status = text(fd, "status");
   const id = Number.parseInt(text(fd, "id"), 10);
-  if (STATUSES.includes(status) && Number.isInteger(id))
-    await query("UPDATE tasks SET status = $1 WHERE id = $2 AND user_id = $3", [status, id, user.id]);
+  if (!STATUSES.includes(status) || !Number.isInteger(id)) {
+    return { error: "Invalid status." };
+  }
+  await query("UPDATE tasks SET status = $1 WHERE id = $2 AND user_id = $3", [status, id, user.id]);
   revalidatePath("/dashboard");
+  return { saved: status, ts: Date.now() };
 }
 
 export async function deleteTask(fd) {
